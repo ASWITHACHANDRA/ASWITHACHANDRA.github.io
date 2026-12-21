@@ -14,14 +14,7 @@
 
   @keyframes spin-slow {
     to { transform: rotate(360deg); }
-  }
-
-  --animate-marquee: marquee 40s linear infinite;
-
-  @keyframes marquee {
-    to { transform: translateX(-50%); }
-  }
-}
+  }}
 
 @utility card {
   @apply rounded-2xl border border-green-300 bg-white shadow-lg shadow-green-100 transition duration-300;

@@ -1,7 +1,6 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
 import {
-  TbArrowUp, TbArrowUpRight, TbAsterisk, TbBrandGithub, TbBrandLeetcode, TbBrandLinkedin, TbCheck, TbCopy,
+  TbArrowUp, TbArrowUpRight, TbBrandGithub, TbBrandLeetcode, TbBrandLinkedin, TbCheck, TbCopy,
   TbDownload, TbMail,
 } from 'react-icons/tb'
 import { profile } from '../data'
@@ -24,16 +23,6 @@ const socials = [
   { label: 'LeetCode', href: profile.leetcode, Icon: TbBrandLeetcode },
 ]
 
-const ribbon = [
-  'Open to internships',
-  'Software Engineer',
-  'React',
-  'Node.js',
-  'FastAPI',
-  'Graduating 2027',
-  'Based in Amaravati, India',
-]
-
 const heading = 'font-mono text-xs uppercase tracking-[0.2em] text-neutral-400'
 const underline =
   'bg-linear-to-r from-accent to-accent bg-[length:0%_1.5px] bg-left-bottom bg-no-repeat transition-all duration-300 hover:bg-[length:100%_1.5px] hover:text-ink'
@@ -51,24 +40,9 @@ export default function Contact() {
 
   return (
     <footer id="contact" className="relative overflow-hidden bg-linear-to-b from-paper to-green-50">
-      <div className="pointer-events-none absolute top-64 left-1/2 h-80 w-[44rem] max-w-full -translate-x-1/2 rounded-full bg-accent/15 blur-3xl" />
+      <div className="pointer-events-none absolute top-48 left-1/2 h-80 w-[44rem] max-w-full -translate-x-1/2 rounded-full bg-accent/15 blur-3xl" />
 
-      <div className="relative border-y border-green-200 bg-white py-4">
-        <div className="flex w-max animate-marquee">
-          {[0, 1].map((copy) => (
-            <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0 items-center">
-              {ribbon.map((item) => (
-                <li key={item} className="flex items-center gap-6 pr-6 font-serif text-xl whitespace-nowrap md:text-3xl">
-                  {item}
-                  <TbAsterisk className="h-5 w-5 text-accent" />
-                </li>
-              ))}
-            </ul>
-          ))}
-        </div>
-      </div>
-
-      <div className="relative mx-auto max-w-6xl px-5 pt-14 pb-10 md:pt-20">
+      <div className="relative mx-auto max-w-6xl px-5 pt-10 pb-10 md:pt-12">
         <Reveal>
           <div className="card grid grid-cols-1 overflow-hidden rounded-3xl shadow-xl lg:grid-cols-[3fr_2fr]">
             <div className="relative p-8 md:p-12">
@@ -224,24 +198,6 @@ export default function Contact() {
           </a>
         </div>
       </div>
-
-      <p
-        aria-hidden="true"
-        className="relative -mb-[0.18em] flex justify-center text-[22vw] leading-none font-semibold tracking-tighter select-none"
-      >
-        {'ASWITHA'.split('').map((letter, i) => (
-          <motion.span
-            key={i}
-            initial={{ y: '40%', opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: i * 0.07, ease: [0.22, 1, 0.36, 1] }}
-            className="bg-linear-to-b from-green-200 to-green-50 bg-clip-text text-transparent hover:from-accent hover:to-green-100"
-          >
-            {letter}
-          </motion.span>
-        ))}
-      </p>
     </footer>
   )
 }

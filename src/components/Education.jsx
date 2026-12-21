@@ -3,7 +3,7 @@ import {
   TbBook, TbBrandAws, TbBriefcase, TbCalendar, TbCertificate, TbCloud, TbRosetteDiscountCheck, TbSchool,
 } from 'react-icons/tb'
 import { education, certifications } from '../data'
-import Reveal from './Reveal'
+import Reveal, { ease } from './Reveal'
 import Section from './Section'
 
 const issuers = {
@@ -94,7 +94,7 @@ function EducationCard({ item, current }) {
             initial={{ width: 0 }}
             whileInView={{ width: `${gradePercent(item)}%` }}
             viewport={{ once: true }}
-            transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 1.2, ease }}
           />
         </div>
       </div>

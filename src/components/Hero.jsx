@@ -4,6 +4,7 @@ import { profile, projects, experience, education, certifications } from '../dat
 import useClock from '../hooks/useClock'
 import { contactLinks } from './contactLinks'
 import Pulse from './Pulse'
+import { ease } from './Reveal'
 
 const headline = [
   <>Software engineer</>,
@@ -19,13 +20,11 @@ const stats = [
   { value: certifications.length, label: 'Certifications' },
 ]
 
-const ease = [0.22, 1, 0.36, 1]
-
 export default function Hero() {
   const time = useClock()
 
   return (
-    <section id="top" className="mx-auto max-w-6xl px-5 pt-28 md:pt-36">
+    <section id="top" className="mx-auto max-w-6xl overflow-x-clip px-5 pt-28 md:pt-36">
       <div className="grid items-center gap-12 md:grid-cols-[1.4fr_1fr]">
         <div>
           <motion.p
