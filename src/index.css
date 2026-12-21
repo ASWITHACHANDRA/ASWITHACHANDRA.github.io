@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Lora", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-ink: #0a0a0a;
+  --color-paper: #fcfcfc;
+  --color-line: #e5e5e5;
+  --color-accent: #22c55e;
+
+  --animate-spin-slow: spin-slow 10s linear infinite;
+
+  @keyframes spin-slow {
+    to { transform: rotate(360deg); }
+  }
+
+  --animate-marquee: marquee 40s linear infinite;
+
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+}
+
+@utility card {
+  @apply rounded-2xl border border-green-300 bg-white shadow-lg shadow-green-100 transition duration-300;
+}
+
+@utility dots {
+  background-image: radial-gradient(currentColor 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --color-ink: #f2f2f2;
+  --color-paper: #0b0f0c;
+  --color-line: #27302a;
+  --color-white: #121915;
+
+  --color-neutral-100: #1f1f1f;
+  --color-neutral-300: #404040;
+  --color-neutral-400: #8a8a8a;
+  --color-neutral-500: #9c9c9c;
+  --color-neutral-600: #b8b8b8;
+  --color-neutral-700: #d4d4d4;
+
+  --color-green-50: #10261a;
+  --color-green-100: #0f2c1b;
+  --color-green-200: #1b4d30;
+  --color-green-300: #1f6b3e;
+  --color-green-400: #4ade80;
+  --color-green-600: #4ade80;
+  --color-green-700: #86efac;
+  --color-green-800: #bbf7d0;
+
+  --color-violet-50: #1e1830;
+  --color-violet-700: #c4b5fd;
+  --color-rose-50: #2a1519;
+  --color-rose-700: #fda4af;
+  --color-sky-50: #10202c;
+  --color-sky-700: #7dd3fc;
+  --color-amber-50: #2a2110;
+  --color-amber-700: #fcd34d;
+  --color-red-50: #2a1414;
+  --color-red-600: #f87171;
+  --color-orange-50: #2a1c10;
+  --color-orange-600: #fb923c;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply overflow-x-clip bg-paper font-sans text-ink antialiased transition-colors duration-300;
+}
+
+::selection {
+  @apply bg-accent text-black;
+}
