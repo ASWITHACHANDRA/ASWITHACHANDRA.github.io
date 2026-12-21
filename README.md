@@ -2,7 +2,7 @@
 
 My personal website, built with React, Tailwind CSS and Framer Motion on Vite.
 
-Live: https://aswithachandra.github.io
+Live: https://aswitha-github-io.vercel.app/
 
 ## Running it
 
